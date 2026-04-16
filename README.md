@@ -1,6 +1,6 @@
-# Cherry Desk
+# Rainbow's Starry Desk
 
-A super cute personal ticketing system for collecting requests and keeping them organized.
+A super cute personal ticketing system where people can send requests directly to Rainbow for help.
 
 ## What it does
 

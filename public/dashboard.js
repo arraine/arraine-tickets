@@ -19,7 +19,6 @@ function render() {
     const haystack = [
       ticket.requesterName,
       ticket.requestTitle,
-      ticket.requestCategory,
       ticket.requestDetails,
     ].join(" ").toLowerCase();
     const matchesSearch = query === "" || haystack.includes(query);
@@ -41,9 +40,6 @@ function render() {
   ticketList.innerHTML = visibleTickets.map((ticket) => {
     const statusClass = ticket.status.toLowerCase().replace(/\s+/g, "-");
     const notes = ticket.notes || [];
-    const dueDate = ticket.dueDate
-      ? new Date(`${ticket.dueDate}T00:00:00`).toLocaleDateString()
-      : "No due date";
 
     return `
       <article class="ticket-card">
@@ -57,12 +53,9 @@ function render() {
         <div class="ticket-meta">
           <span class="badge ${statusClass}">${ticket.status}</span>
           <span class="badge ${ticket.urgency.toLowerCase()}">${ticket.urgency} priority</span>
-          <span class="badge">${escapeHtml(ticket.requestCategory)}</span>
         </div>
         <div class="detail-row">
           <span><strong>From:</strong> ${escapeHtml(ticket.requesterName)}</span>
-          <span><strong>Contact:</strong> ${escapeHtml(ticket.requesterContact || "Not provided")}</span>
-          <span><strong>Due:</strong> ${dueDate}</span>
         </div>
         <div class="card-actions">
           <button class="secondary-btn" data-action="status" data-id="${ticket.id}" data-status="New">Mark New</button>

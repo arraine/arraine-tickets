@@ -3,17 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cherry Desk | Personal Ticketing</title>
+    <title>Rainbow's Starry Desk | Personal Ticketing</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div class="sky-scene" aria-hidden="true">
+      <div class="planet planet-a"></div>
+      <div class="planet planet-b"></div>
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="rainbow rainbow-a"></div>
+      <div class="rainbow rainbow-b"></div>
+      <div class="star-drift star-1"></div>
+      <div class="star-drift star-2"></div>
+      <div class="star-drift star-3"></div>
+      <div class="star-drift star-4"></div>
+      <div class="star-drift star-5"></div>
+    </div>
     <main class="shell">
       <header class="topbar">
         <a class="brand" href="/">
-          <div class="brand-badge">🎀</div>
+          <div class="brand-badge">🪐</div>
           <div>
-            <h1>Cherry Desk</h1>
-            <span>cute help requests, neatly organized</span>
+            <h1>Rainbow's Starry Desk</h1>
+            <span>the place to ask Rainbow for help</span>
           </div>
         </a>
         <a class="pill-link" href="/dashboard">Open your dashboard</a>
@@ -21,78 +34,54 @@
 
       <section class="hero">
         <article class="card hero-copy">
-          <div class="eyebrow">Personal help desk for your favorite problem-solver</div>
-          <h2>Submit a sweet little ticket instead of chasing me down.</h2>
+          <div class="eyebrow">Rainbow's personal help desk from a dreamy little galaxy</div>
+          <h2>Need help from Rainbow? Beam your tiny ticket right here.</h2>
           <p>
-            Use this page when you need help with errands, tech support, planning,
-            reminders, or any small task you want to send my way. I’ll keep
-            everything tidy on my dashboard.
+            Use this page when you want to ask Rainbow for help with errands,
+            tech support, planning, reminders, or any small task. Your request
+            will land in Rainbow's mission control so it stays cute and organized.
           </p>
         </article>
 
         <aside class="card hero-mini">
           <div class="mini-note">
-            <strong>Perfect for</strong>
-            <p>Tech questions, favors, scheduling help, research requests, and random life admin.</p>
+            <strong>Best for</strong>
+            <p>Tech questions, favors, scheduling help, research requests, and floating little life tasks.</p>
           </div>
           <div class="mini-note">
-            <strong>Friendly promise</strong>
-            <p>Required fields are short and simple, so people can send a request in under a minute.</p>
+            <strong>Moonbeam promise</strong>
+            <p>Required fields stay short and simple, so people can send a request in under a minute.</p>
           </div>
           <div class="mini-note">
-            <strong>Built for you</strong>
-            <p>Tickets save to a local file so your queue sticks around even after restarting the app.</p>
+            <strong>Constellation powered</strong>
+            <p>Tickets save to a local file so your queue keeps glowing even after restarting the app.</p>
           </div>
         </aside>
       </section>
 
       <section class="content-grid">
         <article class="card panel">
-          <h3 class="section-title">Send a Ticket</h3>
-          <p class="section-copy">A few details help me jump in faster.</p>
+          <h3 class="section-title">Send Rainbow a Stardust Ticket</h3>
+          <p class="section-copy">A few details help Rainbow jump into the right orbit faster.</p>
 
           <form id="ticket-form">
-            <div class="field-grid">
-              <label>
-                <span>Your name *</span>
-                <input name="requesterName" placeholder="Jamie" required />
-              </label>
-              <label>
-                <span>Contact info</span>
-                <input name="requesterContact" placeholder="email, text, or @handle" />
-              </label>
-            </div>
+            <label>
+              <span>Your name *</span>
+              <input name="requesterName" placeholder="Luna" required />
+            </label>
 
             <label>
               <span>What do you need help with? *</span>
-              <input name="requestTitle" placeholder="Help me book a haircut" required />
+              <input name="requestTitle" placeholder="Help me plan a birthday picnic" required />
             </label>
 
-            <div class="field-grid">
-              <label>
-                <span>Category</span>
-                <select name="requestCategory">
-                  <option>General Help</option>
-                  <option>Tech Support</option>
-                  <option>Planning</option>
-                  <option>Errands</option>
-                  <option>Research</option>
-                  <option>Creative Help</option>
-                </select>
-              </label>
-              <label>
-                <span>Urgency</span>
-                <select name="urgency">
-                  <option>Low</option>
-                  <option selected>Medium</option>
-                  <option>High</option>
-                </select>
-              </label>
-            </div>
-
             <label>
-              <span>Ideal deadline</span>
-              <input name="dueDate" type="date" />
+              <span>Urgency</span>
+              <select name="urgency">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
             </label>
 
             <label>
@@ -105,7 +94,7 @@
             </label>
 
             <div class="button-row">
-              <button class="primary-btn" type="submit">Send ticket</button>
+              <button class="primary-btn" type="submit">Launch ticket</button>
               <button class="secondary-btn" type="reset">Clear form</button>
             </div>
 
@@ -114,18 +103,18 @@
         </article>
 
         <aside class="card panel">
-          <h3 class="section-title">How This Works</h3>
+          <h3 class="section-title">How The Orbit Works</h3>
           <div class="list">
             <div class="mini-note">
-              <strong>1. Send a request</strong>
+              <strong>1. Send a signal</strong>
               <p class="helper">The form creates a ticket with its own ID, urgency, and timestamp.</p>
             </div>
             <div class="mini-note">
-              <strong>2. I sort it in the dashboard</strong>
-              <p class="helper">I can mark it new, in progress, or done and leave notes for myself.</p>
+              <strong>2. Rainbow sorts it in mission control</strong>
+              <p class="helper">Rainbow can mark it new, in progress, or done and leave private notes.</p>
             </div>
             <div class="mini-note">
-              <strong>3. Everything stays organized</strong>
+              <strong>3. Everything stays in orbit</strong>
               <p class="helper">No more losing requests in texts, DMs, or half-remembered voice notes.</p>
             </div>
           </div>

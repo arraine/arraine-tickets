@@ -70,11 +70,8 @@ async function handleApi(req, res, url) {
     const ticket = {
       id: createTicketId(),
       requesterName: clean(payload.requesterName),
-      requesterContact: clean(payload.requesterContact),
       requestTitle: clean(payload.requestTitle),
-      requestCategory: clean(payload.requestCategory) || "General Help",
       urgency: clean(payload.urgency) || "Medium",
-      dueDate: clean(payload.dueDate),
       requestDetails: clean(payload.requestDetails),
       status: "New",
       createdAt: new Date().toISOString(),
