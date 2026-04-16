@@ -1,0 +1,9 @@
+{
+  "name": "arraine-ticketing-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cute personal ticketing system for handling help requests.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

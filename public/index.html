@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cherry Desk | Personal Ticketing</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <div class="brand-badge">🎀</div>
+          <div>
+            <h1>Cherry Desk</h1>
+            <span>cute help requests, neatly organized</span>
+          </div>
+        </a>
+        <a class="pill-link" href="/dashboard">Open your dashboard</a>
+      </header>
+
+      <section class="hero">
+        <article class="card hero-copy">
+          <div class="eyebrow">Personal help desk for your favorite problem-solver</div>
+          <h2>Submit a sweet little ticket instead of chasing me down.</h2>
+          <p>
+            Use this page when you need help with errands, tech support, planning,
+            reminders, or any small task you want to send my way. I’ll keep
+            everything tidy on my dashboard.
+          </p>
+        </article>
+
+        <aside class="card hero-mini">
+          <div class="mini-note">
+            <strong>Perfect for</strong>
+            <p>Tech questions, favors, scheduling help, research requests, and random life admin.</p>
+          </div>
+          <div class="mini-note">
+            <strong>Friendly promise</strong>
+            <p>Required fields are short and simple, so people can send a request in under a minute.</p>
+          </div>
+          <div class="mini-note">
+            <strong>Built for you</strong>
+            <p>Tickets save to a local file so your queue sticks around even after restarting the app.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <article class="card panel">
+          <h3 class="section-title">Send a Ticket</h3>
+          <p class="section-copy">A few details help me jump in faster.</p>
+
+          <form id="ticket-form">
+            <div class="field-grid">
+              <label>
+                <span>Your name *</span>
+                <input name="requesterName" placeholder="Jamie" required />
+              </label>
+              <label>
+                <span>Contact info</span>
+                <input name="requesterContact" placeholder="email, text, or @handle" />
+              </label>
+            </div>
+
+            <label>
+              <span>What do you need help with? *</span>
+              <input name="requestTitle" placeholder="Help me book a haircut" required />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>Category</span>
+                <select name="requestCategory">
+                  <option>General Help</option>
+                  <option>Tech Support</option>
+                  <option>Planning</option>
+                  <option>Errands</option>
+                  <option>Research</option>
+                  <option>Creative Help</option>
+                </select>
+              </label>
+              <label>
+                <span>Urgency</span>
+                <select name="urgency">
+                  <option>Low</option>
+                  <option selected>Medium</option>
+                  <option>High</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Ideal deadline</span>
+              <input name="dueDate" type="date" />
+            </label>
+
+            <label>
+              <span>Details *</span>
+              <textarea
+                name="requestDetails"
+                placeholder="Tell me what you need, any context, and what a successful outcome looks like."
+                required
+              ></textarea>
+            </label>
+
+            <div class="button-row">
+              <button class="primary-btn" type="submit">Send ticket</button>
+              <button class="secondary-btn" type="reset">Clear form</button>
+            </div>
+
+            <p id="form-status" class="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <aside class="card panel">
+          <h3 class="section-title">How This Works</h3>
+          <div class="list">
+            <div class="mini-note">
+              <strong>1. Send a request</strong>
+              <p class="helper">The form creates a ticket with its own ID, urgency, and timestamp.</p>
+            </div>
+            <div class="mini-note">
+              <strong>2. I sort it in the dashboard</strong>
+              <p class="helper">I can mark it new, in progress, or done and leave notes for myself.</p>
+            </div>
+            <div class="mini-note">
+              <strong>3. Everything stays organized</strong>
+              <p class="helper">No more losing requests in texts, DMs, or half-remembered voice notes.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/main.js"></script>
+  </body>
+</html>
