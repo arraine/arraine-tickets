@@ -2,12 +2,19 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { URL } = require("url");
+const {
+  applyTicketUpdate,
+  createTicket,
+  ensureStorage,
+  parseJson,
+  readTickets,
+  validateTicketPayload,
+  writeTickets,
+} = require("./lib/tickets");
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 const publicDir = path.join(__dirname, "public");
-const dataDir = path.join(__dirname, "data");
-const ticketsPath = path.join(dataDir, "tickets.json");
 
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
@@ -39,49 +46,26 @@ server.listen(port, host, () => {
   console.log(`Ticketing system running at http://localhost:${port}`);
 });
 
-function ensureStorage() {
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-
-  if (!fs.existsSync(ticketsPath)) {
-    fs.writeFileSync(ticketsPath, "[]\n", "utf8");
-  }
-}
-
 async function handleApi(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/tickets") {
-    respondJson(res, 200, readTickets());
+    respondJson(res, 200, await readTickets());
     return;
   }
 
   if (req.method === "POST" && url.pathname === "/api/tickets") {
     const body = await readBody(req);
     const payload = parseJson(body);
-    const requiredFields = ["requesterName", "requestTitle", "requestDetails"];
-    const missing = requiredFields.filter((field) => !String(payload[field] || "").trim());
+    const missing = validateTicketPayload(payload);
 
     if (missing.length > 0) {
       respondJson(res, 400, { error: "Please fill out the required ticket fields." });
       return;
     }
 
-    const tickets = readTickets();
-    const ticket = {
-      id: createTicketId(),
-      requesterName: clean(payload.requesterName),
-      requestTitle: clean(payload.requestTitle),
-      urgency: clean(payload.urgency) || "Medium",
-      isNsfw: Boolean(payload.isNsfw),
-      requestDetails: clean(payload.requestDetails),
-      status: "New",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      notes: [],
-    };
-
+    const tickets = await readTickets();
+    const ticket = createTicket(payload);
     tickets.unshift(ticket);
-    writeTickets(tickets);
+    await writeTickets(tickets);
     respondJson(res, 201, ticket);
     return;
   }
@@ -90,7 +74,7 @@ async function handleApi(req, res, url) {
     const ticketId = url.pathname.split("/").pop();
     const body = await readBody(req);
     const payload = parseJson(body);
-    const tickets = readTickets();
+    const tickets = await readTickets();
     const ticket = tickets.find((entry) => entry.id === ticketId);
 
     if (!ticket) {
@@ -98,23 +82,8 @@ async function handleApi(req, res, url) {
       return;
     }
 
-    const nextStatus = clean(payload.status);
-    const note = clean(payload.note);
-
-    if (nextStatus) {
-      ticket.status = nextStatus;
-    }
-
-    if (note) {
-      ticket.notes.unshift({
-        id: `note_${Math.random().toString(36).slice(2, 10)}`,
-        body: note,
-        createdAt: new Date().toISOString(),
-      });
-    }
-
-    ticket.updatedAt = new Date().toISOString();
-    writeTickets(tickets);
+    applyTicketUpdate(ticket, payload);
+    await writeTickets(tickets);
     respondJson(res, 200, ticket);
     return;
   }
@@ -154,17 +123,6 @@ async function serveStatic(req, res, url) {
   }
 }
 
-function readTickets() {
-  return JSON.parse(fs.readFileSync(ticketsPath, "utf8")).map((ticket) => ({
-    ...ticket,
-    isNsfw: Boolean(ticket.isNsfw),
-  }));
-}
-
-function writeTickets(tickets) {
-  fs.writeFileSync(ticketsPath, JSON.stringify(tickets, null, 2) + "\n", "utf8");
-}
-
 function respondJson(res, statusCode, data) {
   res.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
   res.end(JSON.stringify(data));
@@ -181,20 +139,4 @@ function readBody(req) {
     req.on("end", () => resolve(body));
     req.on("error", reject);
   });
-}
-
-function parseJson(value) {
-  try {
-    return JSON.parse(value || "{}");
-  } catch (error) {
-    return {};
-  }
-}
-
-function clean(value) {
-  return String(value || "").trim();
-}
-
-function createTicketId() {
-  return `tkt_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
