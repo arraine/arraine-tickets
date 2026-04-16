@@ -19,6 +19,12 @@
       <div class="star-drift star-3"></div>
       <div class="star-drift star-4"></div>
       <div class="star-drift star-5"></div>
+      <div class="glossy-star glossy-star-1"></div>
+      <div class="glossy-star glossy-star-2"></div>
+      <div class="glossy-star glossy-star-3"></div>
+      <div class="heart-float heart-1"></div>
+      <div class="heart-float heart-2"></div>
+      <div class="heart-float heart-3"></div>
     </div>
     <main class="shell">
       <header class="topbar">
@@ -35,7 +41,7 @@
       <section class="dashboard-hero">
         <article class="card dashboard-copy">
           <div class="eyebrow">Rainbow's mission control dashboard</div>
-          <h2>Rainbow's tickets, triaged with maximum sparkle.</h2>
+          <h2 class="shimmer-title">Rainbow's tickets, triaged with maximum sparkle.</h2>
           <p>
             Review new requests, move them through your flow, and jot down private notes
             so nothing drifts off into deep space.
@@ -68,8 +74,16 @@
                 </select>
               </label>
               <label>
+                <span>NSFW</span>
+                <select id="nsfw-filter">
+                  <option value="all">All tickets</option>
+                  <option value="sfw">SFW only</option>
+                  <option value="nsfw">NSFW only</option>
+                </select>
+              </label>
+              <label>
                 <span>Search</span>
-                <input id="search-input" placeholder="Search by name, title, or category" />
+                <input id="search-input" placeholder="Search by name or title" />
               </label>
             </div>
           </div>

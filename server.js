@@ -72,6 +72,7 @@ async function handleApi(req, res, url) {
       requesterName: clean(payload.requesterName),
       requestTitle: clean(payload.requestTitle),
       urgency: clean(payload.urgency) || "Medium",
+      isNsfw: Boolean(payload.isNsfw),
       requestDetails: clean(payload.requestDetails),
       status: "New",
       createdAt: new Date().toISOString(),
@@ -154,7 +155,10 @@ async function serveStatic(req, res, url) {
 }
 
 function readTickets() {
-  return JSON.parse(fs.readFileSync(ticketsPath, "utf8"));
+  return JSON.parse(fs.readFileSync(ticketsPath, "utf8")).map((ticket) => ({
+    ...ticket,
+    isNsfw: Boolean(ticket.isNsfw),
+  }));
 }
 
 function writeTickets(tickets) {

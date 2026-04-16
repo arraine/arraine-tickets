@@ -1,6 +1,7 @@
 const ticketList = document.querySelector("#ticket-list");
 const stats = document.querySelector("#stats");
 const statusFilter = document.querySelector("#status-filter");
+const nsfwFilter = document.querySelector("#nsfw-filter");
 const searchInput = document.querySelector("#search-input");
 
 let tickets = [];
@@ -14,15 +15,20 @@ async function loadTickets() {
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   const filterValue = statusFilter.value;
+  const nsfwValue = nsfwFilter.value;
   const visibleTickets = tickets.filter((ticket) => {
     const matchesStatus = filterValue === "all" || ticket.status === filterValue;
+    const matchesNsfw =
+      nsfwValue === "all" ||
+      (nsfwValue === "nsfw" && Boolean(ticket.isNsfw)) ||
+      (nsfwValue === "sfw" && !Boolean(ticket.isNsfw));
     const haystack = [
       ticket.requesterName,
       ticket.requestTitle,
       ticket.requestDetails,
     ].join(" ").toLowerCase();
     const matchesSearch = query === "" || haystack.includes(query);
-    return matchesStatus && matchesSearch;
+    return matchesStatus && matchesNsfw && matchesSearch;
   });
 
   renderStats();
@@ -53,6 +59,7 @@ function render() {
         <div class="ticket-meta">
           <span class="badge ${statusClass}">${ticket.status}</span>
           <span class="badge ${ticket.urgency.toLowerCase()}">${ticket.urgency} priority</span>
+          ${ticket.isNsfw ? '<span class="badge nsfw">NSFW</span>' : ""}
         </div>
         <div class="detail-row">
           <span><strong>From:</strong> ${escapeHtml(ticket.requesterName)}</span>
@@ -134,6 +141,7 @@ ticketList?.addEventListener("click", async (event) => {
 });
 
 statusFilter?.addEventListener("change", render);
+nsfwFilter?.addEventListener("change", render);
 searchInput?.addEventListener("input", render);
 
 loadTickets();

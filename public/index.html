@@ -19,6 +19,12 @@
       <div class="star-drift star-3"></div>
       <div class="star-drift star-4"></div>
       <div class="star-drift star-5"></div>
+      <div class="glossy-star glossy-star-1"></div>
+      <div class="glossy-star glossy-star-2"></div>
+      <div class="glossy-star glossy-star-3"></div>
+      <div class="heart-float heart-1"></div>
+      <div class="heart-float heart-2"></div>
+      <div class="heart-float heart-3"></div>
     </div>
     <main class="shell">
       <header class="topbar">
@@ -32,34 +38,19 @@
         <a class="pill-link" href="/dashboard">Open your dashboard</a>
       </header>
 
-      <section class="hero">
+      <section class="hero hero-solo">
         <article class="card hero-copy">
           <div class="eyebrow">Rainbow's personal help desk from a dreamy little galaxy</div>
-          <h2>Need help from Rainbow? Beam your tiny ticket right here.</h2>
+          <h2 class="shimmer-title">Need help from Rainbow? Beam your tiny ticket right here.</h2>
           <p>
             Use this page when you want to ask Rainbow for help with errands,
             tech support, planning, reminders, or any small task. Your request
             will land in Rainbow's mission control so it stays cute and organized.
           </p>
         </article>
-
-        <aside class="card hero-mini">
-          <div class="mini-note">
-            <strong>Best for</strong>
-            <p>Tech questions, favors, scheduling help, research requests, and floating little life tasks.</p>
-          </div>
-          <div class="mini-note">
-            <strong>Moonbeam promise</strong>
-            <p>Required fields stay short and simple, so people can send a request in under a minute.</p>
-          </div>
-          <div class="mini-note">
-            <strong>Constellation powered</strong>
-            <p>Tickets save to a local file so your queue keeps glowing even after restarting the app.</p>
-          </div>
-        </aside>
       </section>
 
-      <section class="content-grid">
+      <section class="content-grid content-solo">
         <article class="card panel">
           <h3 class="section-title">Send Rainbow a Stardust Ticket</h3>
           <p class="section-copy">A few details help Rainbow jump into the right orbit faster.</p>
@@ -84,6 +75,11 @@
               </select>
             </label>
 
+            <label class="checkbox-row">
+              <input name="isNsfw" type="checkbox" />
+              <span>This request is NSFW</span>
+            </label>
+
             <label>
               <span>Details *</span>
               <textarea
@@ -101,24 +97,6 @@
             <p id="form-status" class="status" aria-live="polite"></p>
           </form>
         </article>
-
-        <aside class="card panel">
-          <h3 class="section-title">How The Orbit Works</h3>
-          <div class="list">
-            <div class="mini-note">
-              <strong>1. Send a signal</strong>
-              <p class="helper">The form creates a ticket with its own ID, urgency, and timestamp.</p>
-            </div>
-            <div class="mini-note">
-              <strong>2. Rainbow sorts it in mission control</strong>
-              <p class="helper">Rainbow can mark it new, in progress, or done and leave private notes.</p>
-            </div>
-            <div class="mini-note">
-              <strong>3. Everything stays in orbit</strong>
-              <p class="helper">No more losing requests in texts, DMs, or half-remembered voice notes.</p>
-            </div>
-          </div>
-        </aside>
       </section>
     </main>
 
